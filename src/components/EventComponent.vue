@@ -3,7 +3,6 @@ import type { PikminEvent } from '@/types/PikminEvent'
 import { onMounted, ref, watch } from 'vue'
 import PikminList from './PikminList.vue'
 
-
 const props = defineProps<{
   pikminEvent: PikminEvent
   loading?: boolean
@@ -126,9 +125,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="eventLoading" class="event-container" :class="{ 'grayed-out': dateNow < new Date(event.startDate) }">
-    <span class="flex items-center justify-between gap-2 mb-2">
-      <h2 class="text-xl font-bold flex-grow text-transparent">Loading Event</h2>
+  <div
+    v-if="eventLoading"
+    class="event-container"
+    :class="{ 'grayed-out': dateNow < new Date(event.startDate) }"
+  >
+    <span class="mb-2 flex items-center justify-between gap-2">
+      <h2 class="grow text-xl font-bold text-transparent">Loading Event</h2>
       <div class="button">
         <span class="icon flip-icon spinning-icon"></span>
       </div>
@@ -136,52 +139,70 @@ onMounted(() => {
 
     <div class="flex justify-between">
       <div class="text-sm text-transparent">Loading Event Start/End Date</div>
-      <div class="countdown text-xs rounded-full text-transparent">??d ??h ??m</div>
+      <div class="countdown rounded-full text-xs text-transparent">??d ??h ??m</div>
     </div>
   </div>
-  <div v-else class="event-container" :class="{ 'grayed-out': dateNow < new Date(event.startDate) }">
+  <div
+    v-else
+    class="event-container"
+    :class="{ 'grayed-out': dateNow < new Date(event.startDate) }"
+  >
     <div v-if="eventError" class="error-message mb-3">
       <span class="icon attention-icon"></span>An error occurred: {{ eventErrorMessage }}
     </div>
     <div class="px-2">
-      <span class="flex items-center justify-between gap-2 mb-2">
-        <h2 class="text-lg font-bold flex-grow">
+      <span class="mb-2 flex items-center justify-between gap-2">
+        <h2 class="grow text-lg font-bold">
           {{ event.name }}
         </h2>
-        <a class="button button-outline button-white max-h-[2rem]" v-if="event.blogLink"
-          :href="event.blogLink" target="_blank" rel="noopener noreferrer">
-          <span class="icon forward-icon max-h-[1rem]"></span>
+        <a
+          class="button-outline button-white button max-h-8"
+          v-if="event.blogLink"
+          :href="event.blogLink"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="icon forward-icon max-h-4"></span>
         </a>
       </span>
-      <div class="flex justify-between items-start">
+      <div class="flex items-start justify-between">
         <div class="flex flex-col">
           <div v-if="new Date(event.startDate) > dateNow" class="text-sm">
             From {{ formatDate(new Date(event.startDate)) }}
           </div>
-          <div class="text-sm">
-            Until {{ formatDate(new Date(event.endDate), true) }}
-          </div>
+          <div class="text-sm">Until {{ formatDate(new Date(event.endDate), true) }}</div>
         </div>
-        <div class="countdown text-xs rounded-full">{{ remainingTime }}</div>
+        <div class="countdown rounded-full text-xs">{{ remainingTime }}</div>
       </div>
     </div>
     <div>
-      <div v-if="event.images.length > 0" class="rounded-xl bg-[#E0F2F2] mt-3 p-2 flex flex-col items-center gap-1">
-        <span class="font-bold rounded-full border-2 border-teal-500 text-teal-600 px-3 mb-2 shadow-inward">Event
-          Images</span>
+      <div
+        v-if="event.images.length > 0"
+        class="mt-3 flex flex-col items-center gap-1 rounded-xl bg-[#E0F2F2] p-2"
+      >
+        <span
+          class="shadow-inward mb-2 rounded-full border-2 border-teal-500 px-3 font-bold text-teal-600"
+          >Event Images</span
+        >
         <div class="flex flex-wrap items-center justify-around gap-2">
           <div v-for="image in event.images" :key="image.id" class="event-image w-32">
-            <div class="rounded-xl overflow-hidden relative">
-              <img class="cursor-zoom-in max-w-full max-h-full shadow-xl" :src="image.imageUrl" @click="
-                (() => {
-                  fullscreenImageUrl = image.imageUrl
-                  isFullscreen = true
-                })()
-                " alt="Event image" />
+            <div class="relative overflow-hidden rounded-xl">
+              <img
+                class="max-h-full max-w-full cursor-zoom-in shadow-xl"
+                :src="image.imageUrl"
+                @click="
+                  (() => {
+                    fullscreenImageUrl = image.imageUrl
+                    isFullscreen = true
+                  })()
+                "
+                alt="Event image"
+              />
               <div
-                class="pointer-fine:hidden  absolute top-0 bottom-0 left-0 right-0 flex justify-center items-center bg-black/30 pointer-events-none">
+                class="pointer-events-none absolute top-0 right-0 bottom-0 left-0 flex items-center justify-center bg-black/30 pointer-fine:hidden"
+              >
                 <div class="">
-                  <span class="block h-10 w-10 icon zoom-in-icon button-white"></span>
+                  <span class="icon zoom-in-icon button-white block h-10 w-10"></span>
                 </div>
               </div>
             </div>
@@ -190,38 +211,64 @@ onMounted(() => {
       </div>
     </div>
     <div>
-      <div class="mt-5 rounded-xl p-2 flex flex-col items-center gap-1 bg-amber-100"
-        v-if="event.eventDecor.filter((eventDecor) => eventDecor.status === 'NEW').length > 0">
-        <span class="font-bold px-3 rounded-full border border-2 border-amber-500 text-amber-600 mb-2">New Decor
-          Pikmin</span>
-        <div class="flex flex-wrap gap-2 justify-around w-full">
-          <PikminList v-for="eventDecor in event.eventDecor.filter(
-            (eventDecor) => eventDecor.status === 'NEW',
-          )" :key="eventDecor.id" :name="eventDecor.decor.name" :type="eventDecor.decor.type"
-            :overview="eventDecor.overview" class="shadow-xl"></PikminList>
+      <div
+        class="mt-5 flex flex-col items-center gap-1 rounded-xl bg-amber-100 p-2"
+        v-if="event.eventDecor.filter((eventDecor) => eventDecor.status === 'NEW').length > 0"
+      >
+        <span class="mb-2 rounded-full border-2 border-amber-500 px-3 font-bold text-amber-600"
+          >New Decor Pikmin</span
+        >
+        <div class="flex w-full flex-wrap justify-around gap-2">
+          <PikminList
+            v-for="eventDecor in event.eventDecor.filter(
+              (eventDecor) => eventDecor.status === 'NEW',
+            )"
+            :key="eventDecor.id"
+            :name="eventDecor.decor.name"
+            :type="eventDecor.decor.type"
+            :overview="eventDecor.overview"
+            class="shadow-xl"
+          ></PikminList>
         </div>
       </div>
     </div>
     <div>
-      <div class="mt-5 rounded-xl p-2 flex flex-col items-center gap-1 bg-amber-100"
-        v-if="event.eventDecor.filter((eventDecor) => eventDecor.status === 'RETURNING').length > 0">
-        <span class="font-bold px-3 rounded-full border border-2 border-amber-500 text-amber-600 mb-2">Returning Decor
-          Pikmin</span>
-        <div class="flex flex-wrap gap-2 justify-around w-full">
-          <PikminList v-for="eventDecor in event.eventDecor.filter(
-            (eventDecor) => eventDecor.status === 'RETURNING',
-          )" :key="eventDecor.id" :name="eventDecor.decor.name" :type="eventDecor.decor.type"
-            :overview="eventDecor.overview" class="shadow-xl"></PikminList>
+      <div
+        class="mt-5 flex flex-col items-center gap-1 rounded-xl bg-amber-100 p-2"
+        v-if="event.eventDecor.filter((eventDecor) => eventDecor.status === 'RETURNING').length > 0"
+      >
+        <span class="mb-2 rounded-full border-2 border-amber-500 px-3 font-bold text-amber-600"
+          >Returning Decor Pikmin</span
+        >
+        <div class="flex w-full flex-wrap justify-around gap-2">
+          <PikminList
+            v-for="eventDecor in event.eventDecor.filter(
+              (eventDecor) => eventDecor.status === 'RETURNING',
+            )"
+            :key="eventDecor.id"
+            :name="eventDecor.decor.name"
+            :type="eventDecor.decor.type"
+            :overview="eventDecor.overview"
+            class="shadow-xl"
+          ></PikminList>
         </div>
       </div>
     </div>
   </div>
   <!-- fullscreen popup modal-->
-  <div class="fullscreen-popup cursor-zoom-out" :style="{
-    opacity: isFullscreen ? '1' : '0',
-    pointerEvents: isFullscreen ? 'auto' : 'none',
-  }" @click="isFullscreen = false">
-    <img class="fullscreen-image" :class="isFullscreen ? 'popin' : 'popout'" :src="fullscreenImageUrl" />
+  <div
+    class="fullscreen-popup cursor-zoom-out"
+    :style="{
+      opacity: isFullscreen ? '1' : '0',
+      pointerEvents: isFullscreen ? 'auto' : 'none',
+    }"
+    @click="isFullscreen = false"
+  >
+    <img
+      class="fullscreen-image"
+      :class="isFullscreen ? 'popin' : 'popout'"
+      :src="fullscreenImageUrl"
+    />
   </div>
 </template>
 
@@ -229,7 +276,7 @@ onMounted(() => {
 @reference "tailwindcss";
 
 .event-container {
-  @apply p-3 rounded-2xl text-white bg-gradient-to-r from-[var(--primary-color)] to-[var(--secondary-color)];
+  @apply rounded-2xl bg-linear-to-r from-(--primary-color) to-(--secondary-color) p-3 text-white;
 }
 
 input,
@@ -248,7 +295,7 @@ input::placeholder {
 .grayed-out {
   --primary-color: var(--gray-500);
   --primary-color-dark: var(--gray-550);
-  @apply to-[var(--primary-color-dark)]
+  @apply to-(--primary-color-dark);
 }
 
 .countdown {
