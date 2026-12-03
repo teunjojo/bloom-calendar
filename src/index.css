@@ -1,178 +1,189 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --primary-color-rgb: 73, 209, 185;
-  --primary-color: rgb(var(--primary-color-rgb));
-  --primary-color-dark-rgb: 0, 200, 150;
-  --primary-color-dark: rgb(var(--primary-color-dark-rgb));
+    --primary-color-rgb: 73, 209, 185;
+    --primary-color: rgb(var(--primary-color-rgb));
+    --primary-color-dark-rgb: 0, 200, 150;
+    --primary-color-dark: rgb(var(--primary-color-dark-rgb));
 
-  --secondary-color-rgb: 88, 205, 212;
-  --secondary-color: rgb(var(--secondary-color-rgb));
-  --secondary-color-dark-rgb: 255, 140, 0;
-  --secondary-color-dark: rgb(var(--secondary-color-dark-rgb));
+    --secondary-color-rgb: 88, 205, 212;
+    --secondary-color: rgb(var(--secondary-color-rgb));
+    --secondary-color-dark-rgb: 255, 140, 0;
+    --secondary-color-dark: rgb(var(--secondary-color-dark-rgb));
 
-  --tertiary-color-rgb: 114, 190, 247;
-  --tertiary-color: rgb(var(--tertiary-color-rgb));
-  --tertiary-color-dark-rgb: 72, 175, 231;
-  --tertiary-color-dark: rgb(var(--tertiary-color-dark-rgb));
+    --tertiary-color-rgb: 114, 190, 247;
+    --tertiary-color: rgb(var(--tertiary-color-rgb));
+    --tertiary-color-dark-rgb: 72, 175, 231;
+    --tertiary-color-dark: rgb(var(--tertiary-color-dark-rgb));
 
-  --gray-100: #f7fafc;
-  --gray-200: #edf2f7;
-  --gray-300: #e2e8f0;
-  --gray-400: #cbd5e0;
-  --gray-500: #a0aec0;
-  --gray-550: #8897ad;
-  --gray-600: #718096;
-  --gray-700: #4a5568;
-  --gray-800: #2d3748;
-  --gray-900: #1a202c;
+    --gray-100: #f7fafc;
+    --gray-200: #edf2f7;
+    --gray-300: #e2e8f0;
+    --gray-400: #cbd5e0;
+    --gray-500: #a0aec0;
+    --gray-550: #8897ad;
+    --gray-600: #718096;
+    --gray-700: #4a5568;
+    --gray-800: #2d3748;
+    --gray-900: #1a202c;
 }
 
 body {
-  @apply bg-gradient-to-b from-blue-100 to-green-200 min-h-screen;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    @apply min-h-screen bg-linear-to-b from-blue-100 to-green-200;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 @utility button {
-  --hover: white;
-  --primary-button-color: var(--gray-200);
-  --secondary-button-color: black;
-  --tertiary-button-color: var(--gray-400);
-  border-radius: 100vw;
-  height: 2.5rem;
-  font-size: 1rem;
-  background: linear-gradient(var(--primary-button-color), var(--tertiary-button-color));
-  color: var(--secondary-button-color);
-  @apply aspect-square flex items-center justify-center;
+    --hover: white;
+    --primary-button-color: var(--gray-200);
+    --secondary-button-color: black;
+    --tertiary-button-color: var(--gray-400);
+    border-radius: 100vw;
+    height: 2.5rem;
+    font-size: 1rem;
+    background: linear-gradient(
+        var(--primary-button-color),
+        var(--tertiary-button-color)
+    );
+    color: var(--secondary-button-color);
+    @apply flex aspect-square items-center justify-center;
 }
 
 .big-button {
-  @apply button;
-  --primary-button-color: var(--primary-color);
-  --secondary-button-color: #fff;
-  --tertiary-button-color: var(--primary-color-dark);
-  padding: 0.5rem 1rem;
-  aspect-ratio: unset;
-  font-weight: bold;
+    @apply button;
+    --primary-button-color: var(--primary-color);
+    --secondary-button-color: #fff;
+    --tertiary-button-color: var(--primary-color-dark);
+    padding: 0.5rem 1rem;
+    aspect-ratio: unset;
+    font-weight: bold;
 }
 
 .button:hover {
-  background: color-mix(in hsl, var(--primary-button-color) 90%, var(--hover));
+    background: color-mix(
+        in hsl,
+        var(--primary-button-color) 90%,
+        var(--hover)
+    );
 }
 
 .button-outline:hover {
-  background: color-mix(in hsl, var(--primary-button-color) 50%, var(--hover));
+    background: color-mix(
+        in hsl,
+        var(--primary-button-color) 50%,
+        var(--hover)
+    );
 }
 
 .button .icon {
-  background-color: var(--secondary-button-color);
+    background-color: var(--secondary-button-color);
 }
 
 .button-outline {
-  --hover: transparent;
-  --primary-button-color: transparent;
-  --secondary-button-color: var(--tertiary-button-color);
-  background: transparent;
-  border: 2px solid var(--secondary-button-color);
-  @apply flex items-center justify-center;
+    --hover: transparent;
+    --primary-button-color: transparent;
+    --secondary-button-color: var(--tertiary-button-color);
+    background: transparent;
+    border: 2px solid var(--secondary-button-color);
+    @apply flex items-center justify-center;
 }
 
 .button-primary {
-  --primary-button-color: var(--primary-color);
-  --tertiary-button-color: var(--primary-color-dark);
+    --primary-button-color: var(--primary-color);
+    --tertiary-button-color: var(--primary-color-dark);
 }
 
 .button-primary .icon {
-  --secondary-button-color: #fff;
+    --secondary-button-color: #fff;
 }
 
 .button-white {
-  --primary-button-color: #fff;
-  --tertiary-button-color: #fff;
+    --primary-button-color: #fff;
+    --tertiary-button-color: #fff;
 }
 
 .button-red {
-  --primary-button-color: #de4230;
-  --tertiary-button-color: #b83829;
+    --primary-button-color: #de4230;
+    --tertiary-button-color: #b83829;
 }
 
 .button-green {
-  --primary-button-color: #1aca06;
-  --tertiary-button-color: #16a706;
+    --primary-button-color: #1aca06;
+    --tertiary-button-color: #16a706;
 }
 
 .icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  background-color: var(--primary-button-color);
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: var(--primary-button-color);
 }
 
 .forward-icon {
-  mask: url('/images/icons/drillin.png') no-repeat center / contain;
+    mask: url('/images/icons/drillin.png') no-repeat center / contain;
 }
 
 .edit-icon {
-  mask: url('/images/icons/edit.png') no-repeat center / contain;
+    mask: url('/images/icons/edit.png') no-repeat center / contain;
 }
 
 .close-icon {
-  mask: url('/images/icons/close.png') no-repeat center / contain;
+    mask: url('/images/icons/close.png') no-repeat center / contain;
 }
 
 .save-icon {
-  mask: url('/images/icons/save.png') no-repeat center / contain;
+    mask: url('/images/icons/save.png') no-repeat center / contain;
 }
 
 .plus-icon {
-  mask: url('/images/icons/plus.png') no-repeat center / contain;
+    mask: url('/images/icons/plus.png') no-repeat center / contain;
 }
 
 .delete-icon {
-  mask: url('/images/icons/delete.png') no-repeat center / contain;
+    mask: url('/images/icons/delete.png') no-repeat center / contain;
 }
 
 .everyone-icon {
-  mask: url('/images/icons/everyone.png') no-repeat center / contain;
+    mask: url('/images/icons/everyone.png') no-repeat center / contain;
 }
 
 .flip-icon {
-  mask: url('/images/icons/flip.png') no-repeat center / contain;
+    mask: url('/images/icons/flip.png') no-repeat center / contain;
 }
 
 .spinning-icon {
-  animation: spin 1s linear infinite;
+    animation: spin 1s linear infinite;
 }
 
 .attention-icon {
-  background-color: #b30000;
-  mask: url('/images/icons/attention-stroke.png') no-repeat center / contain;
+    background-color: #b30000;
+    mask: url('/images/icons/attention-stroke.png') no-repeat center / contain;
 }
 
 .zoom-in-icon {
-  mask: url('/images/icons/zoom-in.png') no-repeat center / contain;
+    mask: url('/images/icons/zoom-in.png') no-repeat center / contain;
 }
 
 .spinner {
-  --primary-button-color: black;
-  display: flex;
+    --primary-button-color: black;
+    display: flex;
 }
 
 @keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
+    from {
+        transform: rotate(0deg);
+    }
 
-  to {
-    transform: rotate(-360deg);
-  }
+    to {
+        transform: rotate(-360deg);
+    }
 }
 
 .error-message {
-  background-color: #ffe5e5;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  color: #b30000;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+    background-color: #ffe5e5;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    color: #b30000;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
