@@ -18,7 +18,8 @@ const forecast = ref<Forecast>(props.forecast)
 <template>
   <div class="forecast">
     <div v-if="forecastError" class="error-message mb-3">
-      <span class="icon attention-icon"></span>An error occurred: {{ forecastErrorMessage }}
+      <span class="icon attention-icon"></span>An error occurred:
+      {{ forecastErrorMessage }}
     </div>
     <span class="mb-2 flex items-center justify-between gap-2">
       <h2 class="grow text-xl font-bold">
@@ -60,7 +61,11 @@ const forecast = ref<Forecast>(props.forecast)
 @reference "tailwindcss";
 
 .forecast {
-  background: linear-gradient(135deg, var(--tertiary-color), var(--tertiary-color-dark));
+  background: linear-gradient(
+    135deg,
+    var(--tertiary-color),
+    var(--tertiary-color-dark)
+  );
   @apply rounded-2xl p-3 text-white;
 }
 

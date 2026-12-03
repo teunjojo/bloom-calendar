@@ -8,7 +8,12 @@ const props = defineProps<{
   loading?: boolean
 }>()
 
-const emit = defineEmits(['eventEnded', 'eventStarted', 'eventUpdated', 'eventRemoved'])
+const emit = defineEmits([
+  'eventEnded',
+  'eventStarted',
+  'eventUpdated',
+  'eventRemoved',
+])
 
 const event = ref<PikminEvent>(props.pikminEvent)
 
@@ -81,18 +86,24 @@ function updateRemainingTime() {
   if (new Date(event.value.startDate) <= new Date(dateNow.value)) {
     if (!eventStarted.value) {
       eventStarted.value = true
-      console.log(`Event: '${event.value.name}':${event.value.id} started at ${new Date()}`)
+      console.log(
+        `Event: '${event.value.name}':${event.value.id} started at ${new Date()}`,
+      )
       emit('eventStarted')
     }
     remainingTime.value = calculateRemainingTime(new Date(event.value.endDate))
   } else {
-    remainingTime.value = calculateRemainingTime(new Date(event.value.startDate))
+    remainingTime.value = calculateRemainingTime(
+      new Date(event.value.startDate),
+    )
   }
 
   if (new Date(event.value.endDate) <= new Date(dateNow.value)) {
     if (!eventEnded.value) {
       eventEnded.value = true
-      console.log(`Event: '${event.value.name}':${event.value.id} ended started at ${new Date()}`)
+      console.log(
+        `Event: '${event.value.name}':${event.value.id} ended started at ${new Date()}`,
+      )
       emit('eventEnded')
     }
   }
@@ -139,7 +150,9 @@ onMounted(() => {
 
     <div class="flex justify-between">
       <div class="text-sm text-transparent">Loading Event Start/End Date</div>
-      <div class="countdown rounded-full text-xs text-transparent">??d ??h ??m</div>
+      <div class="countdown rounded-full text-xs text-transparent">
+        ??d ??h ??m
+      </div>
     </div>
   </div>
   <div
@@ -148,7 +161,8 @@ onMounted(() => {
     :class="{ 'grayed-out': dateNow < new Date(event.startDate) }"
   >
     <div v-if="eventError" class="error-message mb-3">
-      <span class="icon attention-icon"></span>An error occurred: {{ eventErrorMessage }}
+      <span class="icon attention-icon"></span>An error occurred:
+      {{ eventErrorMessage }}
     </div>
     <div class="px-2">
       <span class="mb-2 flex items-center justify-between gap-2">
@@ -170,7 +184,9 @@ onMounted(() => {
           <div v-if="new Date(event.startDate) > dateNow" class="text-sm">
             From {{ formatDate(new Date(event.startDate)) }}
           </div>
-          <div class="text-sm">Until {{ formatDate(new Date(event.endDate), true) }}</div>
+          <div class="text-sm">
+            Until {{ formatDate(new Date(event.endDate), true) }}
+          </div>
         </div>
         <div class="countdown rounded-full text-xs">{{ remainingTime }}</div>
       </div>
@@ -185,7 +201,11 @@ onMounted(() => {
           >Event Images</span
         >
         <div class="flex flex-wrap items-center justify-around gap-2">
-          <div v-for="image in event.images" :key="image.id" class="event-image w-32">
+          <div
+            v-for="image in event.images"
+            :key="image.id"
+            class="event-image w-32"
+          >
             <div class="relative overflow-hidden rounded-xl">
               <img
                 class="max-h-full max-w-full cursor-zoom-in shadow-xl"
@@ -202,7 +222,9 @@ onMounted(() => {
                 class="pointer-events-none absolute top-0 right-0 bottom-0 left-0 flex items-center justify-center bg-black/30 pointer-fine:hidden"
               >
                 <div class="">
-                  <span class="icon zoom-in-icon button-white block h-10 w-10"></span>
+                  <span
+                    class="icon zoom-in-icon button-white block h-10 w-10"
+                  ></span>
                 </div>
               </div>
             </div>
@@ -213,9 +235,13 @@ onMounted(() => {
     <div>
       <div
         class="mt-5 flex flex-col items-center gap-1 rounded-xl bg-amber-100 p-2"
-        v-if="event.eventDecor.filter((eventDecor) => eventDecor.status === 'NEW').length > 0"
+        v-if="
+          event.eventDecor.filter((eventDecor) => eventDecor.status === 'NEW')
+            .length > 0
+        "
       >
-        <span class="mb-2 rounded-full border-2 border-amber-500 px-3 font-bold text-amber-600"
+        <span
+          class="mb-2 rounded-full border-2 border-amber-500 px-3 font-bold text-amber-600"
           >New Decor Pikmin</span
         >
         <div class="flex w-full flex-wrap justify-around gap-2">
@@ -235,9 +261,14 @@ onMounted(() => {
     <div>
       <div
         class="mt-5 flex flex-col items-center gap-1 rounded-xl bg-amber-100 p-2"
-        v-if="event.eventDecor.filter((eventDecor) => eventDecor.status === 'RETURNING').length > 0"
+        v-if="
+          event.eventDecor.filter(
+            (eventDecor) => eventDecor.status === 'RETURNING',
+          ).length > 0
+        "
       >
-        <span class="mb-2 rounded-full border-2 border-amber-500 px-3 font-bold text-amber-600"
+        <span
+          class="mb-2 rounded-full border-2 border-amber-500 px-3 font-bold text-amber-600"
           >Returning Decor Pikmin</span
         >
         <div class="flex w-full flex-wrap justify-around gap-2">
