@@ -20,24 +20,37 @@ const forecast = ref<Forecast>(props.forecast)
     <div v-if="forecastError" class="error-message mb-3">
       <span class="icon attention-icon"></span>An error occurred: {{ forecastErrorMessage }}
     </div>
-    <span class="flex items-center justify-between gap-2 mb-2">
-      <h2 class="text-xl font-bold flex-grow">
+    <span class="mb-2 flex items-center justify-between gap-2">
+      <h2 class="grow text-xl font-bold">
         {{ forecast.name }}
       </h2>
-      <a class="button button-outline button-white max-h-[2rem]" v-if="forecast.blogLink"
-        :href="forecast.blogLink" target="_blank" rel="noopener noreferrer">
-        <span class="icon forward-icon max-h-[1rem]"></span>
+      <a
+        class="button-outline button-white button max-h-8"
+        v-if="forecast.blogLink"
+        :href="forecast.blogLink"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon forward-icon max-h-4"></span>
       </a>
     </span>
 
     <div class="flex flex-col items-stretch justify-between gap-4">
       <div>
-        <FlowerList v-if="forecast.flowerOfTheMonth" class="" :flowers="[forecast.flowerOfTheMonth]"
-          name="Flower of the Month" />
+        <FlowerList
+          v-if="forecast.flowerOfTheMonth"
+          class=""
+          :flowers="[forecast.flowerOfTheMonth]"
+          name="Flower of the Month"
+        />
       </div>
       <div>
-        <FlowerList v-if="forecast.bigFlowers" class="big-flower-forecast" :flowers="forecast.bigFlowers"
-          name="Big Flowers" />
+        <FlowerList
+          v-if="forecast.bigFlowers"
+          class="big-flower-forecast"
+          :flowers="forecast.bigFlowers"
+          name="Big Flowers"
+        />
       </div>
     </div>
   </div>
@@ -48,8 +61,7 @@ const forecast = ref<Forecast>(props.forecast)
 
 .forecast {
   background: linear-gradient(135deg, var(--tertiary-color), var(--tertiary-color-dark));
-  @apply p-3 rounded-2xl text-white;
-
+  @apply rounded-2xl p-3 text-white;
 }
 
 .flower-container img {
